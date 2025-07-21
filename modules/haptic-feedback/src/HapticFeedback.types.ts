@@ -1,4 +1,3 @@
-
 export interface HapticFeedbackTypes {
   lightImpact(): Promise<void>;
   mediumImpact(): Promise<void>;

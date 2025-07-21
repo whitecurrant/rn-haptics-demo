@@ -48,7 +48,6 @@ public class HapticFeedbackModule: Module {
             }
         }
         
-        
         AsyncFunction("customImpact") { (intensity: Double) -> Void in
             await MainActor.run {
                 let impactFeedbackGenerator = UIImpactFeedbackGenerator(style: .light)
