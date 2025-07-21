@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
     padding: 24,
     marginHorizontal: 24,
     margin: 12,
-    backgroundColor: "salmon",
+    backgroundColor: "darkslateblue",
     borderRadius: 6,
   },
   list: {

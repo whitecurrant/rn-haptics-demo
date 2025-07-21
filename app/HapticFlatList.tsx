@@ -27,6 +27,7 @@ export function HapticFlatList<ItemT>(
   const touchState = useSharedValue<"active" | "complete" | "inactive">(
     "inactive",
   );
+  const isBouncing = useSharedValue(false);
 
   const hapticImpact = (impact: number) => {
     HapticFeedback.customImpact(impact);
@@ -37,6 +38,9 @@ export function HapticFlatList<ItemT>(
   };
 
   const progress = useDerivedValue(() => {
+    if (isBouncing.value) {
+      return 0;
+    }
     return (
       Math.max(
         0,
@@ -67,12 +71,22 @@ export function HapticFlatList<ItemT>(
       if (isComplete) {
         touchState.value = "complete";
         runOnJS(hapticImpactFinal)();
+      } else {
+        touchState.value = "active";
       }
     },
   );
 
   const scrollHandler = useAnimatedScrollHandler((event) => {
+    const direction = -offsetY.value < event.contentOffset.y ? "up" : "down";
     offsetY.value = -event.contentOffset.y;
+    if (touchState.value === "inactive" && direction === "down") {
+      // overshoot from inertia, should not set any progress
+      isBouncing.set(true);
+    }
+    if (isBouncing.value && offsetY.value < 1) {
+      isBouncing.set(false);
+    }
   });
 
   return (
