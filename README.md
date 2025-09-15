@@ -1,50 +1,28 @@
-# Welcome to your Expo app 👋
+# About
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This PoC React Native application demonstrates the implementation of multimodal user experience by synchronizing custom haptic feedback with animated UI elements with use of custom native modules.
 
-## Get started
+The primary feature is a `FlatList` component that provides a dynamic tactile response as the user scrolls. This is achieved through a custom expo module that enables precise control over the device's haptic engine, creating a distinct "zipper" effect. The haptic feedback is synchronized with a circular progress bar, implemented with `react-native-svg` and `react-native-reanimated`, which visually represents the scroll progress.
 
-1. Install dependencies
+Upon reaching the end of the list, the application triggers a terminal haptic event and a corresponding completion animation, providing a clear and satisfying conclusion to the user interaction.
 
+The native module is written in Swift, and the application serves as a practical example of bridging native capabilities to a React Native application to enhance the user experience.
+
+## Running the App
+
+To run the app, you will need to have a React Native development environment set up. For help, see more information [here](https://docs.expo.dev/get-started/set-up-your-environment/)
+
+1. **Install dependencies:**
    ```bash
    npm install
    ```
-
-2. Start the app
-
+2. **Run the app:**
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+This will start the Metro bundler. You can then run the app on an iOS simulator or a physical device.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+To fully experience the application, it is recommended to run it on a physical device. The core feature of this app is the tactile feedback, which cannot be replicated on a simulator.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+**Note:** This application is currently configured for iOS only.
